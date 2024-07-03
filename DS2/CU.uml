@@ -1,0 +1,45 @@
+@startuml
+actor AdministradorUsuario
+actor VigilanteUsuario
+actor InvestigadorUsuario
+
+rectangle Sistema {
+    usecase "Iniciar sesión" as UC_IniciarSesion
+    usecase "Agregar entidad" as UC_AgregarEntidad
+    usecase "Agregar sucursal a una entidad" as UC_AgregarSucursal
+    usecase "Contratar vigilante para una sucursal" as UC_ContratarVigilante
+    usecase "Registrar asalto en una sucursal" as UC_RegistrarAsalto
+    usecase "Consultar entidades" as UC_ConsultarEntidades
+    usecase "Consultar usuarios" as UC_ConsultarUsuarios
+    usecase "Consultar sucursales de una entidad" as UC_ConsultarSucursales
+    usecase "Consultar asaltos en una sucursal" as UC_ConsultarAsaltos
+    usecase "Agregar juez" as UC_AgregarJuez
+    usecase "Consultar jueces" as UC_ConsultarJueces
+    usecase "Registrar caso" as UC_RegistrarCaso
+    usecase "Consultar información de vigilante" as UC_ConsultarInformacionVigilante
+}
+
+AdministradorUsuario --> UC_IniciarSesion
+AdministradorUsuario --> UC_AgregarEntidad
+AdministradorUsuario --> UC_AgregarSucursal
+AdministradorUsuario --> UC_ContratarVigilante
+AdministradorUsuario --> UC_RegistrarAsalto
+AdministradorUsuario --> UC_ConsultarEntidades
+AdministradorUsuario --> UC_ConsultarUsuarios
+AdministradorUsuario --> UC_ConsultarSucursales
+AdministradorUsuario --> UC_ConsultarAsaltos
+AdministradorUsuario --> UC_AgregarJuez
+AdministradorUsuario --> UC_ConsultarJueces
+AdministradorUsuario --> UC_RegistrarCaso
+
+VigilanteUsuario --> UC_IniciarSesion
+VigilanteUsuario --> UC_ConsultarInformacionVigilante
+
+InvestigadorUsuario --> UC_IniciarSesion
+InvestigadorUsuario --> UC_ConsultarEntidades
+InvestigadorUsuario --> UC_ConsultarUsuarios
+InvestigadorUsuario --> UC_ConsultarSucursales
+InvestigadorUsuario --> UC_ConsultarAsaltos
+InvestigadorUsuario --> UC_ConsultarJueces
+@enduml
+

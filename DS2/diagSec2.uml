@@ -1,0 +1,42 @@
+@startuml
+actor AdministradorUsuario
+participant "Sistema" as Sistema
+participant "EntradaSalida" as EntradaSalida
+participant "Entidad" as Entidad
+participant "Sucursal" as Sucursal
+
+== Agregar una Entidad ==
+AdministradorUsuario -> Sistema: agregarEntidad()
+activate AdministradorUsuario
+
+Sistema -> EntradaSalida: leerCadena("Ingrese el código de la entidad:")
+EntradaSalida -> AdministradorUsuario: codigoEntidad
+Sistema -> EntradaSalida: leerCadena("Ingrese el domicilio de la entidad:")
+EntradaSalida -> AdministradorUsuario: domicilioEntidad
+
+AdministradorUsuario -> Entidad: new Entidad(codigoEntidad, domicilioEntidad)
+AdministradorUsuario -> Sistema: agregarEntidad(Entidad)
+Sistema -> EntradaSalida: mostrarMensaje("Entidad agregada.")
+
+== Agregar una Sucursal a la Entidad ==
+Sistema -> EntradaSalida: leerCadena("Ingrese el código de la entidad:")
+EntradaSalida -> AdministradorUsuario: codigoEntidad
+AdministradorUsuario -> Sistema: buscarEntidad(codigoEntidad)
+Sistema -> Entidad: getCodigo()
+Entidad -> Sistema: codigoEntidad
+Sistema -> AdministradorUsuario: Entidad encontrada
+
+Sistema -> EntradaSalida: leerCadena("Ingrese el código de la sucursal:")
+EntradaSalida -> AdministradorUsuario: codigoSucursal
+Sistema -> EntradaSalida: leerCadena("Ingrese el domicilio de la sucursal:")
+EntradaSalida -> AdministradorUsuario: domicilioSucursal
+Sistema -> EntradaSalida: leerInt("Ingrese el número de empleados:")
+EntradaSalida -> AdministradorUsuario: numEmpleados
+
+AdministradorUsuario -> Sucursal: new Sucursal(codigoSucursal, domicilioSucursal, numEmpleados)
+AdministradorUsuario -> Entidad: agregarSucursal(Sucursal)
+Sistema -> EntradaSalida: mostrarMensaje("Sucursal agregada.")
+
+deactivate AdministradorUsuario
+@enduml
+

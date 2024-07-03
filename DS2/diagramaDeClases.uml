@@ -1,0 +1,161 @@
+@startuml
+class Sistema {
+  + Sistema()
+  + void arrancar()
+  + void agregarUsuario(Usuario usuario)
+  + void agregarEntidad(Entidad entidad)
+  + void agregarJuez(Juez juez)
+  + List<Entidad> getEntidades()
+  + List<Usuario> getUsuarios()
+  + List<Juez> getJueces()
+}
+
+class EntradaSalida {
+  + static String leerCadena(String textoDelMensaje)
+  + static String leerPassword(String textoDelMensaje)
+  + static void mostrarMensaje(String textoDelMensaje)
+  + static int leerInt(String textoDelMensaje)
+  + static boolean leerBoolean(String mensaje)
+}
+
+class Entidad {
+  - String codigo
+  - String domicilioCentral
+  + Entidad(String codigo, String domicilioCentral)
+  + void agregarSucursal(Sucursal sucursal)
+  + List<Sucursal> getSucursales()
+  + String getCodigo()
+  + String getDomicilioCentral()
+}
+
+class Sucursal {
+  - String codigo
+  - String domicilio
+  - int numEmpleados
+  + Sucursal(String codigo, String domicilio, int numEmpleados)
+  + void contratarVigilante(Vigilante vigilante, String fecha, boolean conArma)
+  + void registrarAsalto(PersonaDetenida persona, String fecha)
+  + String getCodigo()
+  + String getDomicilio()
+  + int getNumEmpleados()
+  + List<Vigilante> getVigilantes()
+  + List<Asalto> getAsaltos()
+}
+
+class Vigilante {
+  - String codigo
+  - int edad
+  + Vigilante(String codigo, int edad)
+  + String getCodigo()
+  + int getEdad()
+  + void consultarInformacion()
+}
+
+class PersonaDetenida {
+  - String codigo
+  - String nombreCompleto
+  + PersonaDetenida(String codigo, String nombreCompleto)
+  + void registrarAsalto(Sucursal sucursal, String fecha)
+  + void asignarJuez(Juez juez, boolean condenado, int tiempoCarcel)
+  + String getCodigo()
+  + String getNombreCompleto()
+}
+
+class Banda {
+  - String numeroBanda
+  - int numeroMiembros
+  + Banda(String numeroBanda, int numeroMiembros)
+  + void agregarMiembro(PersonaDetenida persona)
+  + String getNumeroBanda()
+  + int getNumeroMiembros()
+}
+
+class Juez {
+  - String claveInterna
+  - String nombre
+  - int añosServicio
+  + Juez(String claveInterna, String nombre, int añosServicio)
+  + void asignarCaso(PersonaDetenida persona, boolean condenado, int tiempoCarcel)
+  + String getClaveInterna()
+  + String getNombre()
+  + int getAñosServicio()
+}
+
+abstract class Usuario {
+  - String usuario
+  - String password
+  - String rol
+  + Usuario(String usuario, String password, String rol)
+  + boolean coincidenUsrPwd(String usr, String pwd)
+  + String getUsuario()
+  + String getPassword()
+  + String getRol()
+  + abstract void mostrarMenu(Sistema sistema)
+}
+
+class VigilanteUsuario extends Usuario {
+  - Vigilante vigilante
+  + VigilanteUsuario(String usuario, String password, Vigilante vigilante)
+  + void mostrarMenu(Sistema sistema)
+}
+
+class InvestigadorUsuario extends Usuario {
+  + InvestigadorUsuario(String usuario, String password)
+  + void mostrarMenu(Sistema sistema)
+}
+
+class AdministradorUsuario extends Usuario {
+  + AdministradorUsuario(String usuario, String password)
+  + void mostrarMenu(Sistema sistema)
+  + void agregarEntidad(Sistema sistema)
+  + void agregarUsuario(Sistema sistema)
+  + void consultarEntidades(Sistema sistema)
+  + void consultarUsuarios(Sistema sistema)
+  + void agregarSucursalAEntidad(Sistema sistema)
+  + void consultarSucursalesDeEntidad(Sistema sistema)
+  + void contratarVigilanteParaSucursal(Sistema sistema)
+  + void registrarAsaltoEnSucursal(Sistema sistema)
+  + void consultarAsaltosEnSucursal(Sistema sistema)
+  + void agregarJuez(Sistema sistema)
+  + void consultarJueces(Sistema sistema)
+  + void registrarCaso(Sistema sistema)
+}
+
+class Asalto {
+  - PersonaDetenida persona
+  - Sucursal sucursal
+  - String fecha
+  + Asalto(PersonaDetenida persona, Sucursal sucursal, String fecha)
+  + PersonaDetenida getPersona()
+  + Sucursal getSucursal()
+  + String getFecha()
+}
+
+class Caso {
+  - PersonaDetenida persona
+  - Juez juez
+  - boolean condenado
+  - int tiempoCarcel
+  + Caso(PersonaDetenida persona, Juez juez, boolean condenado, int tiempoCarcel)
+  + PersonaDetenida getPersona()
+  + Juez getJuez()
+  + boolean isCondenado()
+  + int getTiempoCarcel()
+}
+
+Sistema *-- Entidad : entidades
+Entidad *-- Sucursal : sucursales
+Sucursal *-- Vigilante : vigilantes
+Sucursal *-- Asalto : asaltos
+PersonaDetenida *-- Banda : bandas
+PersonaDetenida *-- Asalto : asaltos
+PersonaDetenida *-- Caso : casos
+Asalto *-- PersonaDetenida : persona
+Asalto *-- Sucursal : sucursal
+Caso *-- PersonaDetenida : persona
+Caso *-- Juez : juez
+Usuario <|-- VigilanteUsuario
+Usuario <|-- InvestigadorUsuario
+Usuario <|-- AdministradorUsuario
+@enduml
+

@@ -1,0 +1,29 @@
+@startuml
+actor Usuario
+participant "Sistema" as Sistema
+participant "EntradaSalida" as EntradaSalida
+participant "AdministradorUsuario" as AdministradorUsuario
+
+Usuario -> Sistema: iniciarSistema()
+
+alt Primera vez que se inicia el programa
+    Sistema -> EntradaSalida: mostrarMensaje("Sistema iniciado por primera vez.")
+    Sistema -> EntradaSalida: leerCadena("Ingrese el nombre de usuario:")
+    EntradaSalida -> Usuario: nombreUsuario
+    Sistema -> EntradaSalida: leerPassword("Ingrese la contraseña:")
+    EntradaSalida -> Usuario: password
+    Sistema -> AdministradorUsuario: new AdministradorUsuario(nombreUsuario, password)
+    Sistema -> Sistema: agregarUsuario(AdministradorUsuario)
+    Sistema -> EntradaSalida: mostrarMensaje("Administrador registrado. Por favor, reinicie el sistema.")
+else No es la primera vez que se inicia el programa
+    Usuario -> EntradaSalida: leerCadena("Ingrese el usuario:")
+    EntradaSalida -> Usuario: usuario
+    Usuario -> EntradaSalida: leerPassword("Ingrese la contraseña:")
+    EntradaSalida -> Usuario: password
+    Usuario -> Sistema: buscarUsuario(usuario, password)
+    Sistema -> Usuario: Usuario encontrado
+    Usuario -> Usuario: mostrarMenu(Sistema)
+end
+
+@enduml
+
