@@ -36,20 +36,20 @@ Este proyecto es un sistema de gestión para el Ministerio del Interior sobre la
 El proyecto está estructurado en varios paquetes que contienen las clases necesarias para las diferentes funcionalidades del sistema.
 
 seguridad/
-├── AdministradorUsuario.java
-├── Asalto.java
-├── Banda.java
-├── Caso.java
-├── Entidad.java
-├── EntradaSalida.java
-├── InvestigadorUsuario.java
-├── Juez.java
-├── PersonaDetenida.java
-├── Sucursal.java
-├── Sistema.java
-├── Usuario.java
-├── Vigilante.java
-└── VigilanteUsuario.java
+- AdministradorUsuario.java
+- Asalto.java
+- Banda.java
+- Caso.java
+- Entidad.java
+- EntradaSalida.java
+- InvestigadorUsuario.java
+- Juez.java
+- PersonaDetenida.java
+- Sucursal.java
+- Sistema.java
+- Usuario.java
+- Vigilante.java
+- VigilanteUsuario.java
 
 
 ## Instalación y Ejecución
