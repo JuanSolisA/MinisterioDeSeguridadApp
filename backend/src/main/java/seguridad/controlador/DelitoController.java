@@ -2,6 +2,7 @@ package seguridad.controlador;
 
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import seguridad.dto.Requests.*;
 import seguridad.modelo.*;
@@ -21,34 +22,40 @@ public class DelitoController {
     }
 
     @GetMapping("/bandas")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR')")
     public List<Banda> bandas() {
         return servicio.listarBandas();
     }
 
     @PostMapping("/bandas")
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public Banda crearBanda(@Valid @RequestBody BandaRequest datos) {
         return servicio.crearBanda(datos);
     }
 
     @GetMapping("/personas")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR')")
     public List<PersonaDetenida> personas() {
         return servicio.listarPersonas();
     }
 
     @GetMapping("/personas/{id}")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR')")
     public PersonaDetenida persona(@PathVariable Long id) {
         return servicio.buscarPersona(id);
     }
 
     @PostMapping("/personas")
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public PersonaDetenida crearPersona(@Valid @RequestBody PersonaRequest datos) {
         return servicio.crearPersona(datos);
     }
 
     /** Ej: /api/asaltos?sucursalId=3  o  /api/asaltos?personaId=5 */
     @GetMapping("/asaltos")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR')")
     public List<Asalto> asaltos(@RequestParam(required = false) Long sucursalId,
                                 @RequestParam(required = false) Long personaId) {
         return servicio.listarAsaltos(sucursalId, personaId);
@@ -56,17 +63,20 @@ public class DelitoController {
 
     @PostMapping("/asaltos")
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public Asalto registrarAsalto(@Valid @RequestBody AsaltoRequest datos) {
         return servicio.registrarAsalto(datos);
     }
 
     @GetMapping("/casos")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR')")
     public List<Caso> casos(@RequestParam(required = false) Long personaId) {
         return servicio.listarCasos(personaId);
     }
 
     @PostMapping("/casos")
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public Caso registrarCaso(@Valid @RequestBody CasoRequest datos) {
         return servicio.registrarCaso(datos);
     }

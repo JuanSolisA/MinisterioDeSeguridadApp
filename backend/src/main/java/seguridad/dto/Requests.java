@@ -1,6 +1,8 @@
 package seguridad.dto;
 
 import jakarta.validation.constraints.*;
+import seguridad.modelo.Rol;
+
 import java.time.LocalDate;
 
 /**
@@ -34,4 +36,8 @@ public final class Requests {
 
     public record JuezRequest(@NotBlank String claveInterna, @NotBlank String nombre,
                               @PositiveOrZero int aniosServicio) { }
+
+    /** vigilanteId solo hace falta si el rol es VIGILANTE. */
+    public record UsuarioRequest(@NotBlank String nombreUsuario, @NotBlank @Size(min = 6) String password,
+                                 @NotNull Rol rol, Long vigilanteId) { }
 }

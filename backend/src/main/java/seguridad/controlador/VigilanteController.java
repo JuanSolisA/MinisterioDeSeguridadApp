@@ -2,6 +2,7 @@ package seguridad.controlador;
 
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import seguridad.dto.Requests.ContratacionRequest;
 import seguridad.dto.Requests.VigilanteRequest;
@@ -22,28 +23,33 @@ public class VigilanteController {
     }
 
     @GetMapping("/vigilantes")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR')")
     public List<Vigilante> listar() {
         return servicio.listar();
     }
 
     @GetMapping("/vigilantes/{id}")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR')")
     public Vigilante buscar(@PathVariable Long id) {
         return servicio.buscar(id);
     }
 
     @PostMapping("/vigilantes")
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public Vigilante crear(@Valid @RequestBody VigilanteRequest datos) {
         return servicio.crear(datos);
     }
 
     @GetMapping("/vigilantes/{id}/contrataciones")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR')")
     public List<Contratacion> contrataciones(@PathVariable Long id) {
         return servicio.contratacionesDe(id);
     }
 
     @PostMapping("/contrataciones")
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public Contratacion contratar(@Valid @RequestBody ContratacionRequest datos) {
         return servicio.contratar(datos);
     }

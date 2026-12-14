@@ -1,5 +1,6 @@
 package seguridad.controlador;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import seguridad.modelo.Contratacion;
 import seguridad.modelo.Sucursal;
@@ -21,11 +22,13 @@ public class SucursalController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR')")
     public List<Sucursal> listar() {
         return entidadService.listarTodasLasSucursales();
     }
 
     @GetMapping("/{id}/contrataciones")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR')")
     public List<Contratacion> contrataciones(@PathVariable Long id) {
         entidadService.buscarSucursal(id);
         return vigilanteService.contratacionesDeSucursal(id);
