@@ -79,7 +79,7 @@ public class UsuarioService implements UserDetailsService {
         return usuarios.save(nuevo);
     }
 
-    /** Igual que el primer arranque del parcial: si no hay usuarios, se crea un administrador. */
+    /** si no hay usuarios, se crea un administrador. */
     @EventListener(ApplicationReadyEvent.class)
     @Transactional
     public void crearAdministradorInicial() {
