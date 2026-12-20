@@ -37,6 +37,9 @@ public final class Requests {
     public record JuezRequest(@NotBlank String claveInterna, @NotBlank String nombre,
                               @PositiveOrZero int aniosServicio) { }
 
+    /** Lo que manda el front en la pantalla de login. */
+    public record LoginRequest(@NotBlank String nombreUsuario, @NotBlank String password) { }
+
     /** vigilanteId solo hace falta si el rol es VIGILANTE. */
     public record UsuarioRequest(@NotBlank String nombreUsuario, @NotBlank @Size(min = 6) String password,
                                  @NotNull Rol rol, Long vigilanteId) { }

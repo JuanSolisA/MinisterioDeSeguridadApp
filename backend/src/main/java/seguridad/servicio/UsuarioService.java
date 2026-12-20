@@ -20,8 +20,8 @@ import seguridad.repositorio.UsuarioRepository;
 import java.util.List;
 
 /**
- * Usuarios del sistema. Implementa UserDetailsService: Spring Security lo llama en cada
- * pedido para buscar al usuario y saber su rol.
+ * Usuarios del sistema. Implementa UserDetailsService (la interfaz estándar de Spring Security
+ * para buscar un usuario y su rol). El login con JWT está en LoginService.
  */
 @Service
 public class UsuarioService implements UserDetailsService {

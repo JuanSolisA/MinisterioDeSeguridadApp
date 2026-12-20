@@ -36,6 +36,11 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-security</artifactId>
         </dependency>
+        <!-- JWT: Spring Security firma y valida los tokens (librería Nimbus incluida) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security-oauth2-resource-server</artifactId>
+        </dependency>
         <!-- Validaciones de los datos que llegan del front -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
