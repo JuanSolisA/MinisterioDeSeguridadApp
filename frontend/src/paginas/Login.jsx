@@ -1,25 +1,28 @@
 import { useState } from 'react'
-import { api, borrarCredenciales, guardarCredenciales } from '../api'
+import { useNavigate } from 'react-router-dom'
+import { ingresar } from '../api'
 
 export default function Login({ alIngresar }) {
   const [usuario, setUsuario] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+  const navegar = useNavigate()
 
-  async function ingresar(evento) {
+  async function enviar(evento) {
     evento.preventDefault()
     setError('')
-    guardarCredenciales(usuario, password)
     try {
-      alIngresar(await api.get('/api/yo'))
+      alIngresar(await ingresar(usuario, password))
+      // replace: el login no queda en el historial, así "atrás" no vuelve a esta pantalla
+      navegar('/', { replace: true })
     } catch (e) {
-      borrarCredenciales()
+      setPassword('')
       setError(e.message === 'Failed to fetch' ? 'No se pudo conectar con el servidor' : e.message)
     }
   }
 
   return (
-    <form className="login" onSubmit={ingresar}>
+    <form className="login" onSubmit={enviar}>
       <h2>Ministerio de Seguridad</h2>
       <label>Usuario<input value={usuario} onChange={(e) => setUsuario(e.target.value)} autoFocus /></label>
       <label>Contraseña<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} /></label>

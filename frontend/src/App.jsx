@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { NavLink, Navigate, Route, Routes } from 'react-router-dom'
-import { api, borrarCredenciales, hayCredenciales } from './api'
+import { NavLink, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
+import { api, borrarToken, hayToken } from './api'
 import Login from './paginas/Login'
 import Entidades from './paginas/Entidades'
 import Vigilantes from './paginas/Vigilantes'
@@ -12,24 +12,36 @@ import MiInformacion from './paginas/MiInformacion'
 
 export default function App() {
   const [usuario, setUsuario] = useState(null)   // { nombreUsuario, rol }
-  const [cargando, setCargando] = useState(hayCredenciales())
+  const [cargando, setCargando] = useState(hayToken())
+  const navegar = useNavigate()
 
-  // Si quedó un login guardado (por ejemplo al recargar), se valida con el back
+  // Si quedó un token guardado (por ejemplo al recargar), se valida con el back
   useEffect(() => {
-    if (!hayCredenciales()) return
+    if (!hayToken()) return
     api.get('/api/yo')
       .then(setUsuario)
-      .catch(() => borrarCredenciales())
+      .catch(() => borrarToken())
       .finally(() => setCargando(false))
   }, [])
 
+  // Salir: se borra el token y se va a /login reemplazando el historial
   function salir() {
-    borrarCredenciales()
+    borrarToken()
     setUsuario(null)
+    navegar('/login', { replace: true })
   }
 
   if (cargando) return <p className="centro">Cargando...</p>
-  if (!usuario) return <Login alIngresar={setUsuario} />
+
+  // Sin usuario logueado, cualquier URL lleva a /login
+  if (!usuario) {
+    return (
+      <Routes>
+        <Route path="/login" element={<Login alIngresar={setUsuario} />} />
+        <Route path="*" element={<Navigate to="/login" replace />} />
+      </Routes>
+    )
+  }
 
   const esVigilante = usuario.rol === 'VIGILANTE'
   const esAdmin = usuario.rol === 'ADMINISTRADOR'
@@ -59,7 +71,7 @@ export default function App() {
           {esVigilante ? (
             <>
               <Route path="/mi-informacion" element={<MiInformacion />} />
-              <Route path="*" element={<Navigate to="/mi-informacion" />} />
+              <Route path="*" element={<Navigate to="/mi-informacion" replace />} />
             </>
           ) : (
             <>
@@ -69,7 +81,7 @@ export default function App() {
               <Route path="/asaltos" element={<Asaltos esAdmin={esAdmin} />} />
               <Route path="/jueces" element={<Jueces esAdmin={esAdmin} />} />
               <Route path="/usuarios" element={<Usuarios esAdmin={esAdmin} />} />
-              <Route path="*" element={<Navigate to="/entidades" />} />
+              <Route path="*" element={<Navigate to="/entidades" replace />} />
             </>
           )}
         </Routes>
