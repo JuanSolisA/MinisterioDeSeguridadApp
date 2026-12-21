@@ -45,6 +45,14 @@ public class DelitoService {
         return bandas.save(new Banda(datos.numero(), datos.cantidadMiembros()));
     }
 
+    /** Edita la cantidad de miembros (por ejemplo, si la banda creció). */
+    @Transactional
+    public Banda cambiarMiembros(Long id, MiembrosRequest datos) {
+        Banda banda = buscarBanda(id);
+        banda.setCantidadMiembros(datos.cantidadMiembros());
+        return bandas.save(banda);
+    }
+
     private Banda buscarBanda(Long id) {
         return bandas.findById(id).orElseThrow(() -> new NoEncontradoException("No existe la banda " + id));
     }

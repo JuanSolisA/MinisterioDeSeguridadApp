@@ -34,6 +34,13 @@ public class DelitoController {
         return servicio.crearBanda(datos);
     }
 
+    /** PUT = modificar algo que ya existe. Solo el administrador. */
+    @PutMapping("/bandas/{id}/miembros")
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
+    public Banda cambiarMiembros(@PathVariable Long id, @Valid @RequestBody MiembrosRequest datos) {
+        return servicio.cambiarMiembros(id, datos);
+    }
+
     @GetMapping("/personas")
     @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR')")
     public List<PersonaDetenida> personas() {

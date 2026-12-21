@@ -25,6 +25,9 @@ public final class Requests {
 
     public record BandaRequest(@Positive int numero, @Positive int cantidadMiembros) { }
 
+    /** Para editar una banda: solo la cantidad de miembros. */
+    public record MiembrosRequest(@Positive int cantidadMiembros) { }
+
     /** bandaId es opcional: null si la persona no pertenece a una banda. */
     public record PersonaRequest(@NotBlank String codigo, @NotBlank String nombreCompleto, Long bandaId) { }
 

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { api } from '../api'
 import { useDatos } from '../useDatos'
 import Tabla from '../componentes/Tabla'
@@ -6,6 +7,45 @@ import Formulario from '../componentes/Formulario'
 export default function Personas({ esAdmin }) {
   const [personas, recargarPersonas] = useDatos('/api/personas')
   const [bandas, recargarBandas] = useDatos('/api/bandas')
+  const [editando, setEditando] = useState(null)   // id de la banda que se está editando
+  const [miembros, setMiembros] = useState('')
+  const [error, setError] = useState('')
+
+  function empezarEdicion(banda) {
+    setEditando(banda.id)
+    setMiembros(banda.cantidadMiembros)
+    setError('')
+  }
+
+  async function guardarMiembros(id) {
+    try {
+      await api.put(`/api/bandas/${id}/miembros`, { cantidadMiembros: Number(miembros) })
+      setEditando(null)
+      recargarBandas()
+      recargarPersonas()   // las personas muestran su banda
+    } catch (e) {
+      setError(e.message)
+    }
+  }
+
+  // Columna "Miembros": muestra el número, y si es admin, un botón para editarlo
+  function celdaMiembros(b) {
+    if (editando !== b.id) {
+      return (
+        <>
+          {b.cantidadMiembros}
+          {esAdmin && <button className="chico" onClick={() => empezarEdicion(b)}>Editar</button>}
+        </>
+      )
+    }
+    return (
+      <>
+        <input type="number" min="1" value={miembros} onChange={(e) => setMiembros(e.target.value)} className="chico" />
+        <button className="chico" onClick={() => guardarMiembros(b.id)}>Guardar</button>
+        <button className="chico" onClick={() => setEditando(null)}>Cancelar</button>
+      </>
+    )
+  }
 
   return (
     <section>
@@ -35,8 +75,9 @@ export default function Personas({ esAdmin }) {
       <div className="columnas">
         <Tabla filas={bandas} columnas={[
           { titulo: 'Número', valor: (b) => b.numero },
-          { titulo: 'Miembros', valor: (b) => b.cantidadMiembros },
+          { titulo: 'Miembros', valor: celdaMiembros },
         ]} />
+        {error && <p className="error">{error}</p>}
         {esAdmin && (
           <Formulario titulo="Nueva banda"
             campos={[

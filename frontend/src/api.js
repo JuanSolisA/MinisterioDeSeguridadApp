@@ -44,6 +44,7 @@ async function pedir(metodo, ruta, cuerpo) {
 export const api = {
   get: (ruta) => pedir('GET', ruta),
   post: (ruta, cuerpo) => pedir('POST', ruta, cuerpo),
+  put: (ruta, cuerpo) => pedir('PUT', ruta, cuerpo),
 }
 
 // Login: manda usuario y contraseña una sola vez y guarda el token que devuelve el back

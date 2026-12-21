@@ -24,3 +24,7 @@ button { padding: .45rem .9rem; border: none; border-radius: 4px; background: #2
 .vacio, .ayuda { color: #777; font-size: .9rem; }
 .login { max-width: 320px; margin: 15vh auto; }
 .centro { text-align: center; margin-top: 20vh; }
+
+/* Botones e inputs chicos dentro de una tabla (editar miembros) */
+button.chico { margin-left: .5rem; padding: .15rem .5rem; font-size: .85rem; }
+input.chico { width: 4.5rem; }

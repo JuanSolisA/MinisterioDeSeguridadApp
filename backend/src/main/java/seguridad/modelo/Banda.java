@@ -25,4 +25,7 @@ public class Banda {
     public Long getId() { return id; }
     public int getNumero() { return numero; }
     public int getCantidadMiembros() { return cantidadMiembros; }
+
+    /** Solo se puede cambiar la cantidad de miembros; el número identifica a la banda y no cambia. */
+    public void setCantidadMiembros(int cantidadMiembros) { this.cantidadMiembros = cantidadMiembros; }
 }
