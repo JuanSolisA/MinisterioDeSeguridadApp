@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api'
 import Tabla from '../componentes/Tabla'
+import { fechaArgentina } from '../fechas'
 
 export default function MiInformacion() {
   const [info, setInfo] = useState(null)
@@ -19,7 +20,7 @@ export default function MiInformacion() {
       <p>Código: <strong>{info.vigilante.codigo}</strong> · Edad: <strong>{info.vigilante.edad}</strong></p>
       <h3>Mis contrataciones</h3>
       <Tabla filas={info.contrataciones} columnas={[
-        { titulo: 'Fecha', valor: (c) => c.fecha },
+        { titulo: 'Fecha', valor: (c) => fechaArgentina(c.fecha) },
         { titulo: 'Entidad', valor: (c) => c.sucursal.entidad.codigo },
         { titulo: 'Sucursal', valor: (c) => `${c.sucursal.codigo} - ${c.sucursal.domicilio}` },
         { titulo: 'Con arma', valor: (c) => (c.conArma ? 'Sí' : 'No') },

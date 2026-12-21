@@ -2,6 +2,7 @@ import { api } from '../api'
 import { useDatos } from '../useDatos'
 import Tabla from '../componentes/Tabla'
 import Formulario from '../componentes/Formulario'
+import { fechaArgentina } from '../fechas'
 
 export default function Asaltos({ esAdmin }) {
   const [asaltos, recargarAsaltos] = useDatos('/api/asaltos')
@@ -10,14 +11,14 @@ export default function Asaltos({ esAdmin }) {
   const [sucursales] = useDatos('/api/sucursales')
   const [jueces] = useDatos('/api/jueces')
 
-  const textoAsalto = (a) => `${a.persona.nombreCompleto} - ${a.sucursal.codigo} - ${a.fecha}`
+  const textoAsalto = (a) => `${a.persona.nombreCompleto} - ${a.sucursal.codigo} - ${fechaArgentina(a.fecha)}`
 
   return (
     <section>
       <h2>Asaltos</h2>
       <div className="columnas">
         <Tabla filas={asaltos} columnas={[
-          { titulo: 'Fecha', valor: (a) => a.fecha },
+          { titulo: 'Fecha', valor: (a) => fechaArgentina(a.fecha) },
           { titulo: 'Persona', valor: (a) => a.persona.nombreCompleto },
           { titulo: 'Sucursal', valor: (a) => `${a.sucursal.codigo} (${a.sucursal.entidad.codigo})` },
         ]} />

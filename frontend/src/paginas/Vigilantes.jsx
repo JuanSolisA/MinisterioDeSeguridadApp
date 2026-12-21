@@ -3,6 +3,7 @@ import { api } from '../api'
 import { useDatos } from '../useDatos'
 import Tabla from '../componentes/Tabla'
 import Formulario from '../componentes/Formulario'
+import { fechaArgentina } from '../fechas'
 
 export default function Vigilantes({ esAdmin }) {
   const [vigilantes, recargarVigilantes] = useDatos('/api/vigilantes')
@@ -50,7 +51,7 @@ export default function Vigilantes({ esAdmin }) {
         <>
           <h2>Contrataciones de {elegido.codigo}</h2>
           <Tabla filas={contrataciones} columnas={[
-            { titulo: 'Fecha', valor: (c) => c.fecha },
+            { titulo: 'Fecha', valor: (c) => fechaArgentina(c.fecha) },
             { titulo: 'Entidad', valor: (c) => c.sucursal.entidad.codigo },
             { titulo: 'Sucursal', valor: (c) => c.sucursal.codigo },
             { titulo: 'Con arma', valor: (c) => (c.conArma ? 'Sí' : 'No') },

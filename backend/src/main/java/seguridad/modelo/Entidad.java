@@ -2,7 +2,7 @@ package seguridad.modelo;
 
 import jakarta.persistence.*;
 
-/** Entidad bancaria/financiera: se identifica por un código y el domicilio de su Central. */
+/** Entidad: se identifica por un código y el domicilio de su Central. */
 @Entity
 public class Entidad {
 
