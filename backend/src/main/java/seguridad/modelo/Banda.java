@@ -26,6 +26,6 @@ public class Banda {
     public int getNumero() { return numero; }
     public int getCantidadMiembros() { return cantidadMiembros; }
 
-    /** Solo se puede cambiar la cantidad de miembros; el número identifica a la banda y no cambia. */
+    /** La banda puede crecer o achicarse: es el único dato editable (el número la identifica). */
     public void setCantidadMiembros(int cantidadMiembros) { this.cantidadMiembros = cantidadMiembros; }
 }

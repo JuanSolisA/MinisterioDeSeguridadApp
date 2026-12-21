@@ -34,11 +34,10 @@ public class DelitoController {
         return servicio.crearBanda(datos);
     }
 
-    /** PUT = modificar algo que ya existe. Solo el administrador. */
     @PutMapping("/bandas/{id}/miembros")
     @PreAuthorize("hasRole('ADMINISTRADOR')")
-    public Banda cambiarMiembros(@PathVariable Long id, @Valid @RequestBody MiembrosRequest datos) {
-        return servicio.cambiarMiembros(id, datos);
+    public Banda editarMiembros(@PathVariable Long id, @Valid @RequestBody MiembrosRequest datos) {
+        return servicio.actualizarMiembros(id, datos);
     }
 
     @GetMapping("/personas")
@@ -87,4 +86,11 @@ public class DelitoController {
     public Caso registrarCaso(@Valid @RequestBody CasoRequest datos) {
         return servicio.registrarCaso(datos);
     }
+    
+    @PutMapping("/casos/{id}")
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
+    public Caso editarCaso(@PathVariable Long id, @Valid @RequestBody CasoEdicionRequest datos){
+        return servicio.editarCaso(id, datos);
+    }
+    
 }

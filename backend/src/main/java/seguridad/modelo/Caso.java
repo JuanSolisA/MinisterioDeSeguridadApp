@@ -24,7 +24,7 @@ public class Caso {
 
     /** Meses de condena; 0 si no fue condenado. */
     private int mesesCondena;
-
+    
     protected Caso() { }
 
     public Caso(Asalto asalto, Juez juez, boolean condenado, int mesesCondena) {
@@ -39,4 +39,14 @@ public class Caso {
     public Juez getJuez() { return juez; }
     public boolean isCondenado() { return condenado; }
     public int getMesesCondena() { return mesesCondena; }
+    
+    public void actualizar(Juez juez, boolean condenado, int mesesCondena){
+        this.juez = juez;
+        this.condenado = condenado;
+        if (condenado) {
+            this.mesesCondena=mesesCondena;
+        } else {
+            this.mesesCondena=0;
+        }
+    }
 }

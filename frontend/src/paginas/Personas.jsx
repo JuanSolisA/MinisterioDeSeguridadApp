@@ -7,44 +7,26 @@ import Formulario from '../componentes/Formulario'
 export default function Personas({ esAdmin }) {
   const [personas, recargarPersonas] = useDatos('/api/personas')
   const [bandas, recargarBandas] = useDatos('/api/bandas')
-  const [editando, setEditando] = useState(null)   // id de la banda que se está editando
-  const [miembros, setMiembros] = useState('')
-  const [error, setError] = useState('')
+
+  // Edición de la cantidad de miembros: qué banda se está editando y el valor nuevo
+  const [editando, setEditando] = useState(null)
+  const [nuevaCantidad, setNuevaCantidad] = useState('')
+  const [errorBanda, setErrorBanda] = useState('')
 
   function empezarEdicion(banda) {
     setEditando(banda.id)
-    setMiembros(banda.cantidadMiembros)
-    setError('')
+    setNuevaCantidad(banda.cantidadMiembros)
+    setErrorBanda('')
   }
 
-  async function guardarMiembros(id) {
+  async function guardarMiembros(banda) {
     try {
-      await api.put(`/api/bandas/${id}/miembros`, { cantidadMiembros: Number(miembros) })
+      await api.put(`/api/bandas/${banda.id}/miembros`, { cantidadMiembros: Number(nuevaCantidad) })
       setEditando(null)
       recargarBandas()
-      recargarPersonas()   // las personas muestran su banda
     } catch (e) {
-      setError(e.message)
+      setErrorBanda(e.message)
     }
-  }
-
-  // Columna "Miembros": muestra el número, y si es admin, un botón para editarlo
-  function celdaMiembros(b) {
-    if (editando !== b.id) {
-      return (
-        <>
-          {b.cantidadMiembros}
-          {esAdmin && <button className="chico" onClick={() => empezarEdicion(b)}>Editar</button>}
-        </>
-      )
-    }
-    return (
-      <>
-        <input type="number" min="1" value={miembros} onChange={(e) => setMiembros(e.target.value)} className="chico" />
-        <button className="chico" onClick={() => guardarMiembros(b.id)}>Guardar</button>
-        <button className="chico" onClick={() => setEditando(null)}>Cancelar</button>
-      </>
-    )
   }
 
   return (
@@ -73,11 +55,23 @@ export default function Personas({ esAdmin }) {
 
       <h2>Bandas</h2>
       <div className="columnas">
-        <Tabla filas={bandas} columnas={[
-          { titulo: 'Número', valor: (b) => b.numero },
-          { titulo: 'Miembros', valor: celdaMiembros },
-        ]} />
-        {error && <p className="error">{error}</p>}
+        <div>
+          <Tabla filas={bandas} columnas={[
+            { titulo: 'Número', valor: (b) => b.numero },
+            { titulo: 'Miembros', valor: (b) => (editando === b.id
+                ? <input type="number" min="1" value={nuevaCantidad} autoFocus
+                    onChange={(e) => setNuevaCantidad(e.target.value)} style={{ width: '5rem' }} />
+                : b.cantidadMiembros) },
+            // La columna de acciones solo la ve el administrador
+            ...(esAdmin ? [{ titulo: 'Acciones', valor: (b) => (editando === b.id
+                ? <>
+                    <button onClick={() => guardarMiembros(b)}>Guardar</button>{' '}
+                    <button onClick={() => setEditando(null)} style={{ background: '#888' }}>Cancelar</button>
+                  </>
+                : <button onClick={() => empezarEdicion(b)}>Editar miembros</button>) }] : []),
+          ]} />
+          {errorBanda && <p className="error">{errorBanda}</p>}
+        </div>
         {esAdmin && (
           <Formulario titulo="Nueva banda"
             campos={[

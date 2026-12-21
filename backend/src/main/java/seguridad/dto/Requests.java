@@ -25,7 +25,7 @@ public final class Requests {
 
     public record BandaRequest(@Positive int numero, @Positive int cantidadMiembros) { }
 
-    /** Para editar una banda: solo la cantidad de miembros. */
+    /** Para editar solo la cantidad de miembros de una banda que ya existe. */
     public record MiembrosRequest(@Positive int cantidadMiembros) { }
 
     /** bandaId es opcional: null si la persona no pertenece a una banda. */
@@ -36,6 +36,8 @@ public final class Requests {
 
     public record CasoRequest(@NotNull Long asaltoId, @NotNull Long juezId,
                               boolean condenado, @PositiveOrZero int mesesCondena) { }
+    
+    public record CasoEdicionRequest(@NotNull Long juezId, boolean condenado, @PositiveOrZero int mesesCondena){ }
 
     public record JuezRequest(@NotBlank String claveInterna, @NotBlank String nombre,
                               @PositiveOrZero int aniosServicio) { }

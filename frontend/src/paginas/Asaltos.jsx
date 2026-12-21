@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { api } from '../api'
 import { useDatos } from '../useDatos'
 import Tabla from '../componentes/Tabla'
@@ -10,6 +11,7 @@ export default function Asaltos({ esAdmin }) {
   const [personas] = useDatos('/api/personas')
   const [sucursales] = useDatos('/api/sucursales')
   const [jueces] = useDatos('/api/jueces')
+  const [casoElegido, setCasoElegido] = useState(null)
 
   const textoAsalto = (a) => `${a.persona.nombreCompleto} - ${a.sucursal.codigo} - ${fechaArgentina(a.fecha)}`
 
@@ -45,9 +47,10 @@ export default function Asaltos({ esAdmin }) {
           { titulo: 'Juez', valor: (c) => c.juez.nombre },
           { titulo: 'Condenado', valor: (c) => (c.condenado ? 'Sí' : 'No') },
           { titulo: 'Meses de condena', valor: (c) => (c.condenado ? c.mesesCondena : '-') },
-        ]} />
+        ]} alElegir={esAdmin ? setCasoElegido : undefined}
+            elegida={casoElegido} />
         {esAdmin && (
-          <Formulario titulo="Registrar caso"
+          <><Formulario titulo="Registrar caso"
             campos={[
               { nombre: 'asaltoId', etiqueta: 'Asalto', tipo: 'select',
                 opciones: asaltos.map((a) => ({ valor: a.id, texto: textoAsalto(a) })) },
@@ -63,6 +66,25 @@ export default function Asaltos({ esAdmin }) {
               })
               recargarCasos()
             }} />
+            {esAdmin && casoElegido &&(
+              <Formulario titulo="Editar caso"
+              campos={[
+              { nombre: 'juezId', etiqueta: 'Juez', tipo: 'select',
+                opciones: jueces.map((j) => ({ valor: j.id, texto: j.nombre })) },
+              { nombre: 'condenado', etiqueta: 'Condenado', tipo: 'checkbox' },
+              { nombre: 'mesesCondena', etiqueta: 'Meses de condena', tipo: 'number' },
+            ]} 
+              textoBoton="Guardar cambios"
+              alEnviar={async (v) => {
+              await api.put(`/api/casos/${casoElegido.id}`, {
+                juezId: Number(v.juezId),
+                condenado: v.condenado, mesesCondena: Number(v.mesesCondena || 0),
+              })
+                recargarCasos()
+                setCasoElegido(null)
+              }} />
+          )}
+          </>
         )}
       </div>
     </section>

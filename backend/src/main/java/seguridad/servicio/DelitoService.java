@@ -45,9 +45,8 @@ public class DelitoService {
         return bandas.save(new Banda(datos.numero(), datos.cantidadMiembros()));
     }
 
-    /** Edita la cantidad de miembros (por ejemplo, si la banda creció). */
     @Transactional
-    public Banda cambiarMiembros(Long id, MiembrosRequest datos) {
+    public Banda actualizarMiembros(Long id, MiembrosRequest datos) {
         Banda banda = buscarBanda(id);
         banda.setCantidadMiembros(datos.cantidadMiembros());
         return bandas.save(banda);
@@ -110,4 +109,15 @@ public class DelitoService {
                 .orElseThrow(() -> new NoEncontradoException("No existe el juez " + datos.juezId()));
         return casos.save(new Caso(asalto, juez, datos.condenado(), datos.mesesCondena()));
     }
+    
+    @Transactional
+    public Caso editarCaso(Long id, CasoEdicionRequest datos){
+        Caso caso = casos.findById(id).orElseThrow(() -> new NoEncontradoException("No existe el caso " + id));
+        Juez juez = jueces.findById(datos.juezId()).orElseThrow(() -> new NoEncontradoException("No existe el juez " + datos.juezId()));
+        caso.actualizar(juez, datos.condenado(), datos.mesesCondena());
+        return casos.save(caso);
+      
+    }
+    
+    
 }
