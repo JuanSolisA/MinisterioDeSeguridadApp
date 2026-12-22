@@ -9,6 +9,7 @@ El backend está hecho en Java con Spring Boot, el frontend en React y los datos
 - Administrador: consulta y carga todo (entidades, sucursales, vigilantes, contrataciones, bandas, personas detenidas, asaltos, casos, jueces y usuarios). También puede editar los casos y la cantidad de miembros de una banda.
 - Investigador: ve lo mismo que el administrador, pero no puede modificar nada.
 - Vigilante: solo ve su propia información.
+- Chusma: puede mirar todo pero no cargar ni editar nada, igual que el investigador. Es el rol que me pidieron agregar en el examen final.
 
 ## Tecnologías
 
