@@ -22,13 +22,13 @@ public class SucursalController {
     }
 
     @GetMapping
-    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR')")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR','CHUSMA')")
     public List<Sucursal> listar() {
         return entidadService.listarTodasLasSucursales();
     }
 
     @GetMapping("/{id}/contrataciones")
-    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR')")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR','CHUSMA')")
     public List<Contratacion> contrataciones(@PathVariable Long id) {
         entidadService.buscarSucursal(id);
         return vigilanteService.contratacionesDeSucursal(id);

@@ -75,6 +75,7 @@ public class UsuarioService implements UserDetailsService {
                 }
                 yield new UsuarioVigilante(datos.nombreUsuario(), hash, vigilanteService.buscar(datos.vigilanteId()));
             }
+            case CHUSMA -> new Chusma(datos.nombreUsuario(), hash);
         };
         return usuarios.save(nuevo);
     }

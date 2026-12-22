@@ -20,13 +20,13 @@ public class JuezController {
     }
 
     @GetMapping
-    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR')")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR','CHUSMA')")
     public List<Juez> listar() {
         return servicio.listar();
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR')")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR','CHUSMA')")
     public Juez buscar(@PathVariable Long id) {
         return servicio.buscar(id);
     }

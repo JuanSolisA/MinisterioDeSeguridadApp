@@ -23,13 +23,13 @@ public class VigilanteController {
     }
 
     @GetMapping("/vigilantes")
-    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR')")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR','CHUSMA')")
     public List<Vigilante> listar() {
         return servicio.listar();
     }
 
     @GetMapping("/vigilantes/{id}")
-    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR')")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR','CHUSMA')")
     public Vigilante buscar(@PathVariable Long id) {
         return servicio.buscar(id);
     }
@@ -42,7 +42,7 @@ public class VigilanteController {
     }
 
     @GetMapping("/vigilantes/{id}/contrataciones")
-    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR')")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR','CHUSMA')")
     public List<Contratacion> contrataciones(@PathVariable Long id) {
         return servicio.contratacionesDe(id);
     }

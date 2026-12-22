@@ -24,13 +24,13 @@ public class EntidadController {
     }
 
     @GetMapping
-    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR')")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR','CHUSMA')")
     public List<Entidad> listar() {
         return servicio.listar();
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR')")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR','CHUSMA')")
     public Entidad buscar(@PathVariable Long id) {
         return servicio.buscar(id);
     }
@@ -43,7 +43,7 @@ public class EntidadController {
     }
 
     @GetMapping("/{id}/sucursales")
-    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR')")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR','CHUSMA')")
     public List<Sucursal> sucursales(@PathVariable Long id) {
         return servicio.listarSucursales(id);
     }

@@ -25,6 +25,7 @@ export default function Usuarios({ esAdmin }) {
                 { valor: 'ADMINISTRADOR', texto: 'Administrador' },
                 { valor: 'INVESTIGADOR', texto: 'Investigador' },
                 { valor: 'VIGILANTE', texto: 'Vigilante' },
+                { valor: 'CHUSMA', texto: 'Chusma'}
               ] },
               { nombre: 'vigilanteId', etiqueta: 'Vigilante (solo rol vigilante)', tipo: 'select', opcional: true,
                 opciones: vigilantes.map((v) => ({ valor: v.id, texto: v.codigo })) },

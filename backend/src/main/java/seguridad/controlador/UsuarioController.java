@@ -42,7 +42,7 @@ public class UsuarioController {
     }
 
     @GetMapping("/usuarios")
-    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR')")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR','CHUSMA')")
     public List<Usuario> listar() {
         return usuarioService.listar();
     }

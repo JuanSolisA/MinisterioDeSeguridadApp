@@ -22,7 +22,7 @@ public class DelitoController {
     }
 
     @GetMapping("/bandas")
-    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR')")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR','CHUSMA')")
     public List<Banda> bandas() {
         return servicio.listarBandas();
     }
@@ -41,13 +41,13 @@ public class DelitoController {
     }
 
     @GetMapping("/personas")
-    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR')")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR','CHUSMA')")
     public List<PersonaDetenida> personas() {
         return servicio.listarPersonas();
     }
 
     @GetMapping("/personas/{id}")
-    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR')")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR','CHUSMA')")
     public PersonaDetenida persona(@PathVariable Long id) {
         return servicio.buscarPersona(id);
     }
@@ -61,7 +61,7 @@ public class DelitoController {
 
     /** Ej: /api/asaltos?sucursalId=3  o  /api/asaltos?personaId=5 */
     @GetMapping("/asaltos")
-    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR')")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR','CHUSMA')")
     public List<Asalto> asaltos(@RequestParam(required = false) Long sucursalId,
                                 @RequestParam(required = false) Long personaId) {
         return servicio.listarAsaltos(sucursalId, personaId);
@@ -75,7 +75,7 @@ public class DelitoController {
     }
 
     @GetMapping("/casos")
-    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR')")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'INVESTIGADOR','CHUSMA')")
     public List<Caso> casos(@RequestParam(required = false) Long personaId) {
         return servicio.listarCasos(personaId);
     }
